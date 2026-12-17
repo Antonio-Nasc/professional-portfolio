@@ -7,8 +7,8 @@ import ThemeProvider from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Professional Portfolio",
-  description: "A professional portfolio showcasing my skills and projects",
+  title: "José Nascimento | Full Stack & Mobile Developer",
+  description: "Portfolio of José Nascimento, Full Stack Developer focused on React Native, React, Next.js and Java.",
 }
 
 export default function RootLayout({

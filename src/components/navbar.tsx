@@ -66,8 +66,9 @@ export default function Navbar() {
       position="fixed"
       color="default"
       sx={{
-        boxShadow:  0,
-        bgcolor:  "transparent",
+        boxShadow: 0,
+        bgcolor: "rgba(255, 255, 255, 0.92)",
+        backdropFilter: "blur(8px)",
         transition: "all 0.3s ease",
       }}
     >

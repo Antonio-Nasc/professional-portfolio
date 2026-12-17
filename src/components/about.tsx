@@ -78,9 +78,9 @@ export default function About() {
             color="text.secondary"
             sx={{ maxWidth: 700, mx: "auto", mb: 6 }}
           >
-            I'm a passionate Full Stack Developer with expertise in building
-            modern web applications. With a strong foundation in both frontend
-            and backend technologies, I create seamless digital experiences.
+            I'm a Full Stack Developer at Xprocess with a primary focus on mobile
+            development using React Native. I also work with React and Next.js on
+            the web, and with Java and PostgreSQL on the backend.
           </Typography>
         </Box>
 
@@ -163,6 +163,12 @@ export default function About() {
                 Moreover, I continued enhancing APIs for payments and debt
                 renegotiation, ensuring security and scalability in our
                 solutions.
+              </Typography>
+              <Typography variant="body1" paragraph>
+                Today I'm a Software Developer at Xprocess, where my primary
+                focus is mobile development with React Native, along with
+                backend work in Java and PostgreSQL. I'm also expanding my
+                frontend skills with Angular.
               </Typography>
               <Typography variant="body1" paragraph>
                 Throughout this journey, I have worked in all stages of the

@@ -65,11 +65,11 @@ export default function Hero() {
                   color: "text.secondary",
                 }}
               >
-                Full Stack Developer
+                Full Stack Developer focused on Mobile
               </Typography>
               <Typography variant="body1" sx={{ mb: 4, maxWidth: "90%" }}>
-                I build exceptional and accessible digital experiences for the web. Specialized in creating modern,
-                responsive web applications with cutting-edge technologies.
+                I build mobile apps with React Native and web applications with React and Next.js, backed by APIs in Java,
+                Node.js and C#.
               </Typography>
               <Box sx={{ display: "flex", gap: 2 }}>
                 <Button
@@ -113,7 +113,8 @@ export default function Hero() {
             >
               <Image
                 src={perfil}
-                alt="Profile"
+                alt="José Nascimento"
+                priority
               />
             </Box>
           </Grid>

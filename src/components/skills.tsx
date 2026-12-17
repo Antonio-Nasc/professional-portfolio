@@ -1,33 +1,18 @@
 "use client"
 /* eslint-disable react/no-unescaped-entities */
 
-import { Box, Typography, Container, Grid, LinearProgress, Paper } from "@mui/material"
+import { Box, Typography, Container, Grid, Chip, Paper } from "@mui/material"
 import { motion } from "framer-motion"
 
 export default function Skills() {
 
-  const technicalSkills = [
-    { name: "JavaScript/TypeScript", level: 80 },
-    { name: "C#/Asp.net Core", level: 60 },
-    { name: "React.js", level: 70 },
-    { name: "Next.js", level: 65 },
-    { name: "Node.js", level: 30 },
-    { name: "Docker", level: 30 },
-    { name: "SQL Server/My SQL", level: 50 },
-    { name: "HTML/CSS", level: 90 },
-    { name: "Tailwind", level: 70 },
-    { name: "Material UI/Antd/Radix ui", level: 85 },
-    { name: "Zod/Yup", level: 85 },
-    { name: "React Query", level: 70 },
-    { name: "Context API", level: 80 },
-
-  ]
-
-  const softSkills = [
-    { name: "Problem Solving", level: 90 },
-    { name: "Communication", level: 85 },
-    { name: "Teamwork", level: 90 },
-    { name: "Time Management", level: 80 },
+  const skillGroups = [
+    { title: "Mobile", skills: ["React Native", "Expo", "Expo Router", "SQLite", "NativeWind"] },
+    { title: "Frontend", skills: ["TypeScript", "JavaScript", "React.js", "Next.js", "Angular", "Tailwind CSS", "Material UI", "Ant Design", "HTML/CSS"] },
+    { title: "Backend", skills: ["Java", "Spring Boot", "C#", "ASP.NET Core", "Node.js", "Fastify", "Keycloak"] },
+    { title: "Data & State", skills: ["PostgreSQL", "SQL Server", "MySQL", "Prisma", "TanStack Query", "Zustand", "Zod"] },
+    { title: "Quality & Tooling", skills: ["Docker", "GitHub Actions", "Jest", "Vitest", "Git", "Scrum"] },
+    { title: "Soft Skills", skills: ["Problem Solving", "Communication", "Teamwork", "Time Management"] },
   ]
 
   return (
@@ -74,126 +59,34 @@ export default function Skills() {
             color="text.secondary"
             sx={{ maxWidth: 700, mx: "auto", mb: 6 }}
           >
-            I've worked with a range of technologies in the web development world, from frontend to backend. Here's an
+            I've worked with a range of technologies across mobile, frontend and backend. Here's an
             overview of my technical skills and expertise.
           </Typography>
         </Box>
 
-        <Grid container spacing={6}>
-          <Grid item xs={12} md={6}>
-            <Paper
-              component={motion.div}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              elevation={2}
-              sx={{ p: 4, borderRadius: 2 }}
-            >
-              <Typography variant="h5" gutterBottom sx={{ fontWeight: 600, mb: 3 }}>
-                Technical Skills
-              </Typography>
-              <Box sx={{ mt: 2 }}>
-                {technicalSkills.map((skill, index) => (
-                  <Box key={index} sx={{ mb: 3 }}>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
-                      <Typography variant="body1">{skill.name}</Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {skill.level}%
-                      </Typography>
-                    </Box>
-                    <LinearProgress
-                      variant="determinate"
-                      value={skill.level}
-                      sx={{
-                        height: 8,
-                        borderRadius: 4,
-                        bgcolor: "rgba(0, 0, 0, 0.1)",
-                        "& .MuiLinearProgress-bar": {
-                          borderRadius: 4,
-                        },
-                      }}
-                    />
-                  </Box>
-                ))}
-              </Box>
-            </Paper>
-          </Grid>
-
-          <Grid item xs={12} md={6}>
-            <Paper
-              component={motion.div}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true }}
-              elevation={2}
-              sx={{ p: 4, borderRadius: 2 }}
-            >
-              <Typography variant="h5" gutterBottom sx={{ fontWeight: 600, mb: 3 }}>
-                Soft Skills
-              </Typography>
-              <Box sx={{ mt: 2 }}>
-                {softSkills.map((skill, index) => (
-                  <Box key={index} sx={{ mb: 3 }}>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
-                      <Typography variant="body1">{skill.name}</Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {skill.level}%
-                      </Typography>
-                    </Box>
-                    <LinearProgress
-                      variant="determinate"
-                      value={skill.level}
-                      sx={{
-                        height: 8,
-                        borderRadius: 4,
-                        bgcolor: "rgba(0, 0, 0, 0.1)",
-                        "& .MuiLinearProgress-bar": {
-                          borderRadius: 4,
-                        },
-                      }}
-                    />
-                  </Box>
-                ))}
-              </Box>
-            </Paper>
-
-            <Paper
-              component={motion.div}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              viewport={{ once: true }}
-              elevation={2}
-              sx={{ p: 4, borderRadius: 2, mt: 3 }}
-            >
-              <Typography variant="h5" gutterBottom sx={{ fontWeight: 600, mb: 3 }}>
-                Tools & Platforms
-              </Typography>
-              <Grid container spacing={2}>
-                {["Git", "GitHub", "GitLab", "Docker", "VS Code", "Vercel", "Figma"].map((tool, index) => (
-                  <Grid item xs={6} sm={4} key={index}>
-                    <Box
-                      sx={{
-                        p: 2,
-                        textAlign: "center",
-                        bgcolor: "rgba(0, 0, 0, 0.03)",
-                        borderRadius: 2,
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                          bgcolor: "rgba(0, 0, 0, 0.05)",
-                          transform: "translateY(-3px)",
-                        },
-                      }}
-                    >
-                      <Typography variant="body2">{tool}</Typography>
-                    </Box>
-                  </Grid>
-                ))}
-              </Grid>
-            </Paper>
-          </Grid>
+        <Grid container spacing={4}>
+          {skillGroups.map((group, index) => (
+            <Grid item xs={12} sm={6} md={4} key={group.title}>
+              <Paper
+                component={motion.div}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                elevation={2}
+                sx={{ p: 3, height: "100%", borderRadius: 2 }}
+              >
+                <Typography variant="h6" component="h3" sx={{ fontWeight: 600, mb: 2 }}>
+                  {group.title}
+                </Typography>
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                  {group.skills.map((skill) => (
+                    <Chip key={skill} label={skill} />
+                  ))}
+                </Box>
+              </Paper>
+            </Grid>
+          ))}
         </Grid>
       </Container>
     </Box>

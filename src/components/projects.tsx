@@ -20,47 +20,98 @@ import {
 } from "@mui/material";
 import { motion } from "framer-motion";
 import { GitHub, Language, Close } from "@mui/icons-material";
-import stream from "../asset/image/stream.png";
-import catalog from "../asset/image/spaceship-catalog.png";
+import pulseFx from "../asset/image/pulse-fx.webp";
+import fieldOps from "../asset/image/fieldops-manager.webp";
+import finance from "../asset/image/personal-finance-manager.webp";
+import beauty from "../asset/image/beauty-booking-app.webp";
+import health from "../asset/image/health-tracker.webp";
+import retro from "../asset/image/retro-space-command-console.webp";
 import Image, { StaticImageData } from "next/image";
 
 interface Project {
   id: number;
   title: string;
   description: string;
-  image: string | StaticImageData;
+  image: StaticImageData;
+  mobile?: boolean;
   tags: string[];
-  demoLink: string;
+  demoLink?: string;
   githubLink: string;
   fullDescription: string;
 }
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const projects = [
+  const projects: Project[] = [
     {
       id: 1,
-      title: "Stream Series",
+      title: "Pulse FX",
       description:
-        "Project with React.Js + Typescript + SCSS stacks, where I integrate 2 endpoints (One about episodes and another about the series), displaying posts about the series, seasons and episodes and some information about them.",
-      image: stream.src,
-      tags: ["React.js", "TypeScript", "SCSS", "API"],
-      demoLink: "https://stream-series.vercel.app/",
-      githubLink: "https://github.com/Antonio-Nasc/stream_series",
+        "Full stack dashboard for exchange rates and macroeconomic indicators from official sources.",
+      image: pulseFx,
+      tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Prisma", "Docker"],
+      githubLink: "https://github.com/Antonio-Nasc/pulse-fx",
       fullDescription:
-        "Project with React.Js + Typescript + SCSS stacks, where I integrate 2 endpoints (One about episodes and another about the series), displaying posts about the series, seasons and episodes and some information about them.",
+        "Full stack MVP that collects data from the Central Bank of Brazil and FRED, stores it in PostgreSQL and presents a dashboard with history and favorites. It includes periodic synchronization, automated tests, a CI pipeline and a complete Docker Compose environment.",
     },
     {
       id: 2,
-      title: "Spaceship Catalog",
+      title: "FieldOps Manager",
       description:
-        "Spaceship project where I understand better how next.js works. Flow of routes, use of tailwind, fonts, searching for data in json to list categories and spaceships, etc.",
-      image: catalog.src,
-      tags: ["Next.js", "TypeScript", "Material UI", "Tailwind CSS"],
-      demoLink: "https://spaceship-catalog.vercel.app/",
-      githubLink: "https://github.com/Antonio-Nasc/spaceship_catalog",
+        "Offline-first mobile app for managing field collections.",
+      image: fieldOps,
+      mobile: true,
+      tags: ["React Native", "Expo", "SQLite", "TanStack Query", "Zustand", "Zod"],
+      githubLink: "https://github.com/Antonio-Nasc/fieldops-manager",
       fullDescription:
-        "Spaceship project where I understand better how next.js works. Flow of routes, use of tailwind, fonts, searching for data in json to list categories and spaceships, etc.",
+        "Offline-first mobile app for field teams. Collections are saved locally in SQLite and, when there is no connection, updates go to a synchronization queue that is flushed once the network returns. The remote API is mocked.",
+    },
+    {
+      id: 3,
+      title: "Personal Finance Manager",
+      description:
+        "Mobile app to track income, expenses and balance over time.",
+      image: finance,
+      mobile: true,
+      tags: ["React Native", "Expo", "SQLite", "Zustand", "TanStack Query", "Jest"],
+      githubLink: "https://github.com/Antonio-Nasc/personal-finance-manager",
+      fullDescription:
+        "Personal finance app with transaction and category management, filters by period and category, and a balance evolution chart. Data is stored on the device with SQLite and the code follows Feature-Sliced Design.",
+    },
+    {
+      id: 4,
+      title: "Beauty Booking",
+      description:
+        "Appointment scheduling for beauty professionals, with a dashboard and filters.",
+      image: beauty,
+      tags: ["Angular", "TypeScript", "RxJS", "Angular Material", "IndexedDB"],
+      demoLink: "https://beauty-booking-app-one.vercel.app",
+      githubLink: "https://github.com/Antonio-Nasc/beauty-booking-app",
+      fullDescription:
+        "Angular application for booking manicure, pedicure and eyebrow appointments. It offers full booking management, a dashboard with weekly occupancy, filters, dark mode and local persistence with IndexedDB.",
+    },
+    {
+      id: 5,
+      title: "Health Tracker",
+      description:
+        "Fitness activity tracker with weekly and monthly progress charts.",
+      image: health,
+      tags: ["Next.js", "TypeScript", "Zustand", "TanStack Query", "Tailwind CSS", "Jest"],
+      githubLink: "https://github.com/Antonio-Nasc/health-tracker",
+      fullDescription:
+        "Activity tracker where you record workouts and follow calories, time and distance, with filters by date and category, weekly and monthly charts, dark mode and local persistence with IndexedDB.",
+    },
+    {
+      id: 6,
+      title: "Retro Space Command Console",
+      description:
+        "Interactive 1980s-style space console with simulations and generated sound.",
+      image: retro,
+      tags: ["Next.js", "TypeScript", "Canvas", "Web Audio API"],
+      demoLink: "https://retro-space-command-console.vercel.app",
+      githubLink: "https://github.com/Antonio-Nasc/retroSpaceCommandConsole",
+      fullDescription:
+        "Interactive console with an exoplanet simulator based on Kepler's third law, a real-time solar telemetry chart drawn on Canvas, a launch sequencer and sound effects synthesized in the browser with the Web Audio API.",
     },
   ];
 
@@ -146,12 +197,25 @@ export default function Projects() {
                   },
                 }}
               >
-                <Image
-                  height="200"
-                  width="800"
-                  src={project.image}
-                  alt={project.title}
-                />
+                <Box
+                  sx={{
+                    position: "relative",
+                    height: 280,
+                    bgcolor: "grey.200",
+                  }}
+                >
+                  <Image
+                    fill
+                    sizes="(max-width: 600px) 100vw, 600px"
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    style={{
+                      objectFit: "cover",
+                      objectPosition: "top",
+                      padding: project.mobile ? "20px 24% 0" : 0,
+                    }}
+                  />
+                </Box>
                 <CardContent sx={{ flexGrow: 1 }}>
                   <Typography
                     gutterBottom
@@ -192,14 +256,16 @@ export default function Projects() {
                     >
                       <GitHub fontSize="small" />
                     </IconButton>
-                    <IconButton
-                      size="small"
-                      href={project.demoLink}
-                      target="_blank"
-                      aria-label="Live demo"
-                    >
-                      <Language fontSize="small" />
-                    </IconButton>
+                    {project.demoLink && (
+                      <IconButton
+                        size="small"
+                        href={project.demoLink}
+                        target="_blank"
+                        aria-label="Live demo"
+                      >
+                        <Language fontSize="small" />
+                      </IconButton>
+                    )}
                   </Box>
                 </CardActions>
               </Card>
@@ -230,18 +296,19 @@ export default function Projects() {
                 </IconButton>
               </DialogTitle>
               <DialogContent dividers>
-                {/* <Box sx={{ mb: 3 }}>
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    style={{
-                      width: "100%",
-                      borderRadius: "8px",
-                      maxHeight: "300px",
-                      objectFit: "cover",
-                    }}
-                  />
-                </Box> */}
+                <Image
+                  src={selectedProject.image}
+                  alt={`${selectedProject.title} screenshot`}
+                  sizes="(max-width: 900px) 100vw, 850px"
+                  style={{
+                    display: "block",
+                    width: selectedProject.mobile ? "auto" : "100%",
+                    maxWidth: "100%",
+                    height: selectedProject.mobile ? 480 : "auto",
+                    margin: "0 auto 24px",
+                    borderRadius: 8,
+                  }}
+                />
                 <Typography variant="body1" paragraph>
                   {selectedProject.fullDescription}
                 </Typography>
@@ -267,14 +334,16 @@ export default function Projects() {
                 >
                   GitHub
                 </Button>
-                <Button
-                  href={selectedProject.demoLink}
-                  target="_blank"
-                  variant="contained"
-                  startIcon={<Language />}
-                >
-                  Live Demo
-                </Button>
+                {selectedProject.demoLink && (
+                  <Button
+                    href={selectedProject.demoLink}
+                    target="_blank"
+                    variant="contained"
+                    startIcon={<Language />}
+                  >
+                    Live Demo
+                  </Button>
+                )}
               </DialogActions>
             </>
           )}

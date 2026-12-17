@@ -40,7 +40,7 @@ export default function Footer() {
               variant="body2"
               sx={{ mb: 2, color: "grey.400" }}
             >
-              Full Stack Developer specializing in building exceptional digital experiences.
+              Full Stack Developer focused on mobile development with React Native.
             </Typography>
             <Box sx={{ display: "flex", gap: 1 }}>
               {socialLinks.map((link, index) => (

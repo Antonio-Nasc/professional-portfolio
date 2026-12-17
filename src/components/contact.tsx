@@ -83,19 +83,15 @@ export default function Contact() {
     e.preventDefault();
 
     if (validateForm()) {
-      console.log("Form submitted:", formData);
+      const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+      window.location.href = `mailto:joseeantonioo2000@gmail.com?subject=${encodeURIComponent(
+        formData.subject
+      )}&body=${encodeURIComponent(body)}`;
 
       setSnackbar({
         open: true,
-        message: "Message sent successfully! I'll get back to you soon.",
-        severity: "success",
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
+        message: "Your email app should open with the message ready to send.",
+        severity: "info",
       });
     }
   };
@@ -112,7 +108,7 @@ export default function Contact() {
       icon: <Email color="primary" />,
       title: "Email",
       content: "joseeantonioo2000@gmail.com",
-      link: "mailto:your.email@example.com",
+      link: "mailto:joseeantonioo2000@gmail.com",
     },
     {
       icon: <Phone color="primary" />,
@@ -204,7 +200,7 @@ export default function Contact() {
                       mb: 3,
                       p: 2,
                       borderRadius: 2,
-                      bgcolo: "rgba(0, 0, 0, 0.02)",
+                      bgcolor: "rgba(0, 0, 0, 0.02)",
                     }}
                   >
                     <Box sx={{ mr: 2 }}>{info.icon}</Box>
@@ -311,7 +307,7 @@ export default function Contact() {
                     endIcon={<Send />}
                     fullWidth
                   >
-                    Send Message
+                    Write Email
                   </Button>
                 </Grid>
               </Grid>
